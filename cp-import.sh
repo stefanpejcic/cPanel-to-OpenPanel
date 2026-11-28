@@ -813,6 +813,8 @@ merge_dns_zone() {
         }
         FNR == 1 { file++; origin = tolower(zone); owner = origin; depth = 0 }
         {
+            # zones opencli writes can have Windows line endings
+            sub(/\r$/, "")
             line = $0
             # parens and ; only count outside quoted strings
             bare = line
